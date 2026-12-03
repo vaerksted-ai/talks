@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="da">
+<head><script>(function(){try{window.localStorage.length;window.sessionStorage.length;return}catch(e){}var mk=function(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}};['localStorage','sessionStorage'].forEach(function(n){try{Object.defineProperty(window,n,{configurable:true,value:mk()})}catch(e){}})})()</script>
+<meta charset="utf-8">
+<title>Ugentligt indhold med AI-agenter i din virksomhed</title>
+<meta name="description" content="Slides fra webinaret om ugentligt indhold med AI-agenter i din virksomhed, 2. december 2026.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+--bg:#141412;--panel:#1c1c19;--rule:#2e2e29;--ink:#edeae2;--mute:#a3a099;
+--acc:#3b74f2;--acc-dim:#1a2340;--acc-ink:#a8c0ff;
+--f:"Schibsted Grotesk","Suisse Intl",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:var(--f);font-optical-sizing:auto;font-feature-settings:"kern";-webkit-font-smoothing:antialiased;color-scheme:dark}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--bg);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:96px 120px;gap:44px}
+.slide.on{display:flex;animation:in .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+h1,h2{font-weight:700;letter-spacing:-.022em;line-height:1.04;font-size:100px;max-width:1500px}
+h1{font-size:104px;letter-spacing:-.028em}
+.line{font-size:40px;line-height:1.32;color:var(--mute);max-width:1080px}
+.line b{color:var(--ink);font-weight:600}
+.cap{font-size:22px;line-height:1.4;color:var(--mute)}
+.split{display:flex;gap:88px;align-items:center}
+.split>.l{flex:1 1 0;display:flex;flex-direction:column;gap:32px;min-width:0}
+.split>.r{flex:1.05 1 0;min-width:0}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:22px;padding:44px 48px}
+.post{font-size:29px;line-height:1.44;color:var(--ink)}
+.post p+p{margin-top:.6em}
+.post b{font-weight:700}
+.who{font-size:22px;color:var(--mute);margin-bottom:22px;display:flex;align-items:center;gap:16px}
+.av{width:44px;height:44px;border-radius:12px;background:#24304f;border:1px solid #3b74f2;opacity:.85;flex:none}
+.tr{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule);font-size:22px;line-height:1.4;color:var(--mute)}
+.tr em{display:block;font-style:normal;color:var(--acc-ink);font-size:20px;margin-bottom:4px}
+ul.plain{list-style:none;display:flex;flex-direction:column;gap:26px}
+ul.plain li{font-size:46px;font-weight:600;letter-spacing:-.01em;line-height:1.16;display:flex;gap:26px;align-items:baseline}
+ul.plain li .num{flex:none;width:52px;font-family:var(--mono);font-size:30px;color:var(--acc-ink);font-weight:400}
+.stat{font-size:172px;font-weight:700;letter-spacing:-.045em;line-height:.92;color:var(--acc)}
+.stat+.line{margin-top:8px}
+.sfig{display:flex;flex-direction:column;gap:6px;padding:26px 0}
+.sfig+.sfig{border-top:1px solid var(--rule)}
+.field{display:flex;flex-direction:column;gap:6px;padding:20px 0}
+.field+.field{border-top:1px solid var(--rule)}
+.field .k{font-size:21px;color:var(--mute);letter-spacing:.01em}
+.field .v{font-size:38px;font-weight:600;line-height:1.2}
+.tl{list-style:none;display:flex;flex-direction:column;gap:0}
+.tl li{display:flex;gap:26px;align-items:flex-start;padding:20px 0;font-size:33px;font-weight:600;line-height:1.2}
+.tl li+li{border-top:1px solid var(--rule)}
+.tl .d{flex:none;width:20px;height:20px;border-radius:50%;border:3px solid var(--acc);margin-top:8px}
+.tl li.done .d{background:var(--acc)}
+.tl small{display:block;font-size:22px;font-weight:400;color:var(--mute);margin-top:6px}
+.two{display:flex;gap:0;border-top:1px solid var(--rule)}
+.col{flex:1;padding:34px 44px 0 0}
+.col+.col{padding-left:56px;border-left:1px solid var(--rule)}
+.col h3{font-size:28px;font-weight:600;color:var(--acc-ink);margin-bottom:26px}
+.col ul{list-style:none;display:flex;flex-direction:column;gap:20px}
+.col li{font-size:33px;line-height:1.25;font-weight:600}
+.col li span{display:block;font-size:22px;font-weight:400;color:var(--mute);margin-top:4px}
+.brand{position:absolute;left:120px;bottom:46px;display:flex;align-items:center;gap:14px;font-size:24px;font-weight:600;color:var(--mute)}
+.ctr{position:absolute;right:120px;bottom:46px;font-family:var(--mono);font-size:21px;color:var(--mute)}
+.nav{position:fixed;top:0;bottom:0;width:20%;z-index:5;background:none;border:0;cursor:pointer;min-width:44px}
+.nav.p{left:0}.nav.n{right:0}
+.nav:focus-visible{outline:2px solid var(--acc)}
+.cover{display:grid;grid-template-columns:1fr 1020px;gap:40px;align-items:center}
+.cover h1{font-size:92px}
+.cover .whoami{font-size:28px;color:var(--mute);margin-top:10px}
+.cover .whoami b{color:var(--ink);font-weight:600}
+.loop{width:100%;height:100%;display:block}
+.loopwrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+.only-p{display:none}
+/* compact landscape */
+.compact .slide{padding:64px 72px;gap:34px}
+.compact .brand{left:72px;bottom:26px}.compact .ctr{right:72px;bottom:26px}
+.compact h1,.compact h2{font-size:62px}
+.compact h1{font-size:64px}
+.compact .line{font-size:29px}
+.compact .cap{font-size:20px}
+.compact .post{font-size:22px;line-height:1.4}
+.compact .split{gap:48px}
+.compact .card{padding:28px 32px}
+.compact .who{display:none}
+.compact .tr{margin-top:16px;padding-top:12px;font-size:20px}
+.compact .stat{font-size:112px}
+.compact ul.plain li{font-size:36px}
+.compact .field{padding:12px 0}.compact .field .v{font-size:30px}
+.compact .tl li{font-size:27px;padding:14px 0}
+.compact .col li{font-size:27px}.compact .col h3{font-size:24px;margin-bottom:18px}
+.compact .col{padding:24px 28px 0 0}.compact .col+.col{padding-left:32px}
+.compact .cover{grid-template-columns:1fr 600px;gap:28px}
+.compact .cover .whoami{font-size:24px}
+/* portrait */
+.portrait .slide{padding:56px 48px 118px;gap:34px}
+.portrait h1,.portrait h2{font-size:56px;line-height:1.06}
+.portrait h1{font-size:58px}
+.portrait .line{font-size:34px}
+.portrait .cap{font-size:24px}
+.portrait .post{font-size:25px;line-height:1.4}
+.portrait .who,.portrait .tr{display:none}
+.portrait .split{flex-direction:column;align-items:stretch;gap:34px}
+.portrait .card{padding:26px 28px}
+.portrait .stat{font-size:136px}
+.portrait .sfig{padding:16px 0}
+.portrait .field .k{font-size:24px}
+.portrait .tl small{font-size:24px}
+.portrait .col li span{font-size:24px}
+.portrait ul.plain li{font-size:38px}
+.portrait .tl li{font-size:29px}
+.portrait .tl small{font-size:24px}
+.portrait .field .v{font-size:34px}
+.portrait .two{flex-direction:column;border-top:0}
+.portrait .col{padding:18px 0 0}
+.portrait .col+.col{padding:46px 0 0;border-left:0;border-top:1px solid var(--rule)}
+.portrait .col li{font-size:29px}
+.portrait .col ul{gap:18px}
+.portrait .col h3{font-size:28px;margin-bottom:20px}
+.portrait .cover{display:flex;flex-direction:column;align-items:stretch;gap:36px}
+.portrait .cover .whoami{font-size:26px}
+.portrait .brand{left:48px;bottom:calc(34px + env(safe-area-inset-bottom))}
+.portrait .ctr{right:48px;bottom:calc(34px + env(safe-area-inset-bottom))}
+.portrait .only-w{display:none}
+.portrait .loop{width:100%;height:auto}
+.portrait .only-p{display:block}
+#s4 h2,#s4b h2,#s5a h2,#s5b h2,#s5c h2{font-size:74px}
+.compact #s4 h2,.compact #s4b h2,.compact #s5a h2,.compact #s5b h2,.compact #s5c h2{font-size:54px}
+.portrait #s4 h2,.portrait #s4b h2,.portrait #s5a h2,.portrait #s5b h2,.portrait #s5c h2{font-size:50px}
+#s2 h2{font-size:84px}
+#s2 .field .v{font-size:32px}
+.compact #s2 h2{font-size:52px}
+.compact #s2 .field .v{font-size:24px}
+.portrait #s2 h2{font-size:50px}
+.portrait #s2 .field .v{font-size:30px}
+html:not(.portrait):not(.compact) #s6{padding:56px 120px 92px;gap:14px}
+html:not(.portrait):not(.compact) #s6 h2{font-size:76px}
+.compact #s6{padding:36px 72px 56px;gap:10px}
+.compact #s6 h2{font-size:48px}
+.vis{width:100%;height:auto;display:block;max-height:100%}
+.me{width:300px;height:300px;border-radius:28px;object-fit:cover;border:1px solid var(--rule);display:block}
+.compact .me{width:200px;height:200px;border-radius:20px}
+.portrait .me{width:240px;height:240px}
+.stepmark{position:absolute;top:44px;right:120px;display:flex;align-items:center;gap:18px;padding:0;background:none;border:0;font-family:var(--f);font-size:28px;font-weight:600;letter-spacing:-.005em;line-height:1;color:var(--acc-ink)}
+.stepmark .dots{display:flex;gap:12px}
+.stepmark .dots i{width:20px;height:20px;border-radius:50%;border:3px solid var(--acc);display:block}
+.stepmark .dots i.on{background:var(--acc)}
+.compact .stepmark{top:24px;right:72px;font-size:19px;padding:0;gap:12px}
+.compact .stepmark .dots{gap:8px}
+.compact .stepmark .dots i{width:14px;height:14px;border-width:2px}
+.portrait .stepmark{top:28px;right:48px;font-size:24px;padding:0}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+<section class="slide" id="s1">
+  <div class="cover">
+    <div>
+      <h1>Accelerér dit SoMe-indhold med AI</h1>
+      <p class="whoami"><b>Magnus Nøddegaard</b>, medstifter af Maskin</p>
+    </div>
+    <div>
+      <svg class="loop only-w" viewBox="55 70 840 640" role="img" aria-label="Det ugentlige flow i seks trin: idéer, forslag, planlæg, eksekvér, publisér, opfølgning, og så igen">
+        <circle cx="500" cy="390" r="230" fill="none" stroke="#43433d" stroke-width="2"/>
+        <g fill="#3b74f2">
+          <circle cx="500" cy="160" r="12"/><circle cx="699.2" cy="275" r="12"/><circle cx="699.2" cy="505" r="12"/>
+          <circle cx="500" cy="620" r="12"/><circle cx="300.8" cy="505" r="12"/><circle cx="300.8" cy="275" r="12"/>
+        </g>
+        <g fill="#3b74f2">
+          <path d="M0 -7 L0 7 L10 0 Z" transform="translate(615 190.8) rotate(30)"/>
+          <path d="M0 -7 L0 7 L10 0 Z" transform="translate(730 390) rotate(90)"/>
+          <path d="M0 -7 L0 7 L10 0 Z" transform="translate(615 589.2) rotate(150)"/>
+          <path d="M0 -7 L0 7 L10 0 Z" transform="translate(385 589.2) rotate(210)"/>
+          <path d="M0 -7 L0 7 L10 0 Z" transform="translate(270 390) rotate(270)"/>
+          <path d="M0 -7 L0 7 L10 0 Z" transform="translate(385 190.8) rotate(330)"/>
+        </g>
+        <g fill="#edeae2" font-family="inherit" font-size="34" font-weight="600">
+          <text x="500" y="110" text-anchor="middle">Idéer</text>
+          <text x="735" y="287" text-anchor="start">Forslag</text>
+          <text x="735" y="517" text-anchor="start">Planlæg</text>
+          <text x="500" y="682" text-anchor="middle">Eksekvér</text>
+          <text x="265" y="517" text-anchor="end">Publisér</text>
+          <text x="265" y="287" text-anchor="end">Opfølgning</text>
+        </g>
+      </svg>
+      <svg class="loop only-p" viewBox="-65 0 620 620" role="img" aria-label="Det ugentlige flow i seks trin: idéer, forslag, planlæg, eksekvér, publisér, opfølgning, og så igen">
+        <path d="M200 560 H60 V60 H188" fill="none" stroke="#43433d" stroke-width="2"/>
+        <path d="M0 -8 L0 8 L-12 0 Z" fill="#43433d" transform="translate(188 60) rotate(180)"/>
+        <path d="M200 60 V560" fill="none" stroke="#43433d" stroke-width="2"/>
+        <g fill="#3b74f2"><circle cx="200" cy="60" r="11"/><circle cx="200" cy="160" r="11"/><circle cx="200" cy="260" r="11"/><circle cx="200" cy="360" r="11"/><circle cx="200" cy="460" r="11"/><circle cx="200" cy="560" r="11"/></g>
+        <g fill="#3b74f2">
+          <path d="M0 -6 L0 6 L9 0 Z" transform="translate(196 110) rotate(90)"/>
+          <path d="M0 -6 L0 6 L9 0 Z" transform="translate(196 210) rotate(90)"/>
+          <path d="M0 -6 L0 6 L9 0 Z" transform="translate(196 310) rotate(90)"/>
+          <path d="M0 -6 L0 6 L9 0 Z" transform="translate(196 410) rotate(90)"/>
+          <path d="M0 -6 L0 6 L9 0 Z" transform="translate(196 510) rotate(90)"/>
+        </g>
+        <g fill="#edeae2" font-family="inherit" font-size="34" font-weight="600">
+          <text x="244" y="72">Idéer</text><text x="244" y="172">Forslag</text><text x="244" y="272">Planlæg</text>
+          <text x="244" y="372">Eksekvér</text><text x="244" y="472">Publisér</text><text x="244" y="572">Opfølgning</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s3">
+  <h2>Det her får du</h2>
+  <ul class="plain">
+    <li><span class="num">1</span>Hvorfor du ikke får lavet SoMe-indhold i hverdagen</li>
+    <li><span class="num">2</span>Flowet i seks trin, fra idé til opfølgning</li>
+    <li><span class="num">3</span>Demo</li>
+    <li><span class="num">4</span>Sådan kommer du selv i gang</li>
+  </ul>
+</section>
+
+<section class="slide" id="s5">
+  <div class="split">
+    <div class="l">
+      <h2>Hvem er jeg</h2>
+      <img class="me" alt="Magnus Nøddegaard" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAsICAoIBwsKCQoNDAsNERwSEQ8PESIZGhQcKSQrKigkJyctMkA3LTA9MCcnOEw5PUNFSElIKzZPVU5GVEBHSEX/2wBDAQwNDREPESESEiFFLicuRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUX/wAARCABkAGQDASIAAhEBAxEB/8QAGwAAAgIDAQAAAAAAAAAAAAAABQYABAECAwf/xAA7EAACAQMDAQYDBAYLAAAAAAABAgMABBEFEiExBhMiQVFxFDJhIySB0RUzQlKhwQcWJjRDYoKRkqLx/8QAGAEAAwEBAAAAAAAAAAAAAAAAAQIDAAT/xAAiEQACAgICAQUBAAAAAAAAAAAAAQIRAyESMSITMkFCUWH/2gAMAwEAAhEDEQA/AB8/zRmjGgn7x+NBLg/q/ei+gt95/Gmm9IWKGS94miPtQK23J2guWQ/Mc0cv+GjNB7Txa/L9aRPyaHa0mX7pMy5PrRuw120tbGGNpBnoaE3uO+21vYyIsAWWMHHQ4rR3aA9DQNZsyAe9/hWr61ZAEd7z6YoG2oSIPCqADpkVhL5mXeVXd0+WmaoFsMfp2zSIsXbgehrS27R2dyCQWGPoaEz6iyqFYLtPXitItQEGRAqgHrxRSsF0Hn1u0VQSzf8AE1WstZtsTHxnxnopoU+rSM0avsxn0q3YamVSQd2vzHyotUgJl1u0VipwwkyP8pqVSkk7xy5UDP0qVHmNo80uD4Y/ei2gn71Qi4HhX3otoI+9U0ukNEZ9Q+WOg1jx2hf2o3qC/Zx0EtBjtE3tSL3sL9gXu1+85+tdw3dWCxyAKc5z51m5wsxdsYAzzVWZ+8YZO4GinTZkuVAS9MtxISHKp5AfzrjBNPbtgSFl/dJq7djxEKMULlJTI86hNNHZFJqg5aXkN2RHcEgnjd6e9aXT/COyKc/Wgqsw2kHGTii9pE15bl2IypKnNUw5K0zmzY0tovfAobFZ9x3YzXGzuXW0GByz4zViVZIrJEMqKvQA+dUrBlRCXbwhjVpZEkc/EMqjbRljUoLP2jWGZowAQpxnNSpWmahYuR4B70X0AZuPxFDbuF0hDMMAniiWgf3jGKaXSKIa79fsUpdjmSPtIVPXaCaZb5c26UpPGf60yD1jFL1NjfUZdTHeWshTJJTIxS5e39zb2sbJxhAeEJJpoKfYoD5ig153MdkhmGAFAwaz7HxqwPHdT3Vo8/7vXjFA5L6VpvD3mM48K0zXM0SWSquEzyV6YoLHJbtKy7QfRh0NI3s6eOjoZmOnmTzQ59DRTStUEFi8jkbiM7T51VkhDWMgXHK5FXdH0KW4t0mcBQ+Rt9RS42r2TzR8bB2s6pPMtm4GF3A4HrRG+uxowEE67xIu4EfWij6MY4u7QKABxnypR1FrhppDc7pQvhX6VZ7WjiYIuzuuXaNztbnrUrhJIEfGypRpfgBmlvHt7hIwiYUD9nrRWK8jS6STZtbgHA4P1oJLqFvt3bSJc7Vzg4qqRIbhcF5FY8nniuWSlHsKkekzziW2XwMv1I60uMv9rCPWMUYk1Wzht7e0Eu+XaM58vehFzNCuti4Q72MfO3yq/wBrHvxGeUYVPagOo27XUiFuAkhxkcGiNjepdIQGBKnjxZrXmZZEyMK5I45rNpjQdC/qcBMWHKfx/Og3wpKjBT8BTFqjhYypHJHnQe2891Tmzri9BTRLZbudYZRuTOSPUCnBFSFVjQBVUYAHlSdZ3jaeDLFgvjofTz/lVu37QS3Eh710jx0J86MKohktsYJzkNj0oClj8TCRkAknyrs+qZBzdR/gKxp8qyERx3Cs3J6VW1+kuL/ABJ2TmlcsJFAJ9KlNxjlB/Wj/AGqVgUeTsWguz3ykRk8e1ErPVWjCqg3ru28ccetULqXvlEU/BB3BgPKrNnAybImAwx3ZFR21tE0HrZJHlaQAyOcnGeWx5Vm3mik7RRyLbNB3ijK55BPnTLptrZpa7o8s20DDjkc0s6/raaZ2hMlukczxxgYPQNRhB3QyVKxvNogXLoqzdC6jGcedD7e7RTKgkV2EwRsHpn/ykHUO02p6mT8RcsE6bI/CtN/ZuzjvexoWFglx3rSlj++p4B/04ro9LtjKVUghqSo1q29QcCls4TIA5o7FLLfxGJUPeKcOD0U/WsxaVHbqZJCJZSeB+yPzqLg2dCkolHTbAzyia4BCd2yqnqD51NFbRr/NrdKkF/G2xonbG4+q+uauXV2tlA9xMwVU5LHmvL9Vv/0hqk1yg2hj4QPQdKOONOhMkr2ewSaHaKvEVVUsVtJO8g8LdKQdH7aanpm1JJPiYBx3cpzx9D1FPei9pdJ1v7PJguT/AIUh+b2PnQyJRVpCxbemySX8qPhm59qlHXtrVDhoxn61Klz/AINwPKgyCUlo1BYYwT0rKSSWO2UHOw5G4ZodPKysYyejHiuvxjGz2MwOOMeZFVcWcw3abeyT6ZNektJJB4yv7O3zpIuJWuJnkY5ZmJPvR2w1Oa20S7iiwYnQqcryM0tQklMnyY1TEqsY3PSi2gdpJtBmfCiW3l4eIn+I+tB2Ncmq4D0W27a6IiNLI0scsmC6CPPixjOfwqnff0hWSqyWtvJL6MRtH515+65NaCMZ6UtBsI6nr17q5xPJiIHIjXhR+dDwcVDxWma1Gs33VskrRsGUkEeYrkTWC2OK1BscrLt9fQWqRTIs7JwHfripSSWOetSpPHF/A/NjBKA7l2GSTk0R0TTbe+ebvgfCMjacVKlOSLAAXs9OB0G4f9qW4eVf3qVK0PkZkaubVKlOKcm61jHFSpWCcj1rVulSpWMYJ8IrmT4h71KlYxG61KlSkCf/2Q==">
+    </div>
+    <div class="r">
+      <div class="card">
+        <div class="field"><span class="k">Hvem</span><span class="v">Magnus Nøddegaard, medstifter af Maskin</span></div>
+        <div class="field"><span class="k">Bruger</span><span class="v">Flowet til eget indhold</span></div>
+        <div class="field"><span class="k">Maskin</span><span class="v">Et produkt, hvor mennesker og AI-agenter arbejder sammen</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s4">
+  <div class="split">
+    <div class="l">
+      <h2>Problemet</h2>
+      <p class="line">Det tager tid og energi at lave gode opslag. <b>Og det er ikke nemt at vide, om investeringer giver afkast.</b></p>
+    </div>
+    <div class="r">
+      <div class="card">
+        <div class="sfig">
+          <span class="stat">86 %</span>
+          <span class="line"><b>af virksomheder med 10 til 49 ansatte</b> bruger sociale medier</span>
+          <span class="cap">Danmarks Statistik, 2026</span>
+        </div>
+        <div class="sfig">
+          <span class="stat">69 %</span>
+          <span class="line"><b>af de adspurgte virksomheder</b> klarer det selv</span>
+          <span class="cap">Cphbusiness, 2024</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s4b">
+  <div class="split">
+    <div class="l">
+      <h2>Almindelig AI er ikke nok</h2>
+      <p class="line">Du har sikkert prøvet ChatGPT eller Claude. <b>Det kan skrive tekst og finde på idéer, men det kræver stadig meget tid og kræfter.</b></p>
+    </div>
+    <div class="r">
+      <div class="card">
+        <div class="field"><span class="k">Kvaliteten</span><span class="v">Ofte ikke god nok</span></div>
+        <div class="field"><span class="k">Sproget</span><span class="v">Kan lyde mærkeligt</span></div>
+        <div class="field"><span class="k">Idéerne</span><span class="v">Ofte ikke rigtig interessante</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s5a">
+  <div class="split">
+    <div class="l">
+      <div class="stepmark"><span>Problem 1</span><span class="dots"><i class="on"></i><i></i><i></i></span></div>
+      <h2>Kvalitet kræver kontekst</h2>
+      <p class="line">Det, der mangler for kvaliteten, er <b>kontekst.</b></p>
+    </div>
+    <div class="r">
+      <svg class="vis" viewBox="0 0 840 680" font-family="inherit" role="img" aria-label="Uden kontekst giver AI et generisk opslag. Med kontekst, data, holdninger, fakta, vinkler og visuelt, bliver opslaget lavet ud fra jeres viden.">
+        <rect x="0" y="0" width="840" height="310" rx="22" fill="#1c1c19" stroke="#2e2e29"/>
+        <text x="36" y="56" font-size="26" fill="#a3a099">Uden kontekst</text>
+        <circle cx="150" cy="195" r="40" fill="none" stroke="#6b6a63" stroke-width="3"/>
+        <text x="150" y="205" text-anchor="middle" font-size="28" font-weight="600" fill="#a3a099">AI</text>
+        <path d="M205 195 H520" stroke="#6b6a63" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round"/>
+        <path d="M520 183 L546 195 L520 207 Z" fill="#6b6a63"/>
+        <text x="675" y="92" text-anchor="middle" font-size="22" fill="#a3a099">Generisk opslag</text>
+        <rect x="580" y="108" width="190" height="170" rx="14" fill="#24241f" stroke="#6b6a63" stroke-width="2"/>
+        <g fill="#55544d"><rect x="608" y="138" width="134" height="10" rx="5"/><rect x="608" y="168" width="100" height="10" rx="5"/><rect x="608" y="198" width="134" height="10" rx="5"/><rect x="608" y="228" width="70" height="10" rx="5"/></g>
+        <rect x="0" y="350" width="840" height="330" rx="22" fill="#1c1c19" stroke="#2e2e29"/>
+        <text x="36" y="402" font-size="26" fill="#a8c0ff">Med kontekst</text>
+        <g stroke="#3b74f2" stroke-width="3" fill="none">
+          <path d="M250 555 L250 450 M250 555 L349 519 M250 555 L317.5 635 M250 555 L182.5 635 M250 555 L151 519"/>
+          <path d="M250 450 L349 519 M317.5 635 L182.5 635 M151 519 L250 450" stroke-opacity=".45"/>
+        </g>
+        <circle cx="250" cy="555" r="28" fill="#3b74f2"/>
+        <g fill="#141412" stroke="#a8c0ff" stroke-width="3">
+          <circle cx="250" cy="450" r="15"/><circle cx="349" cy="519" r="15"/><circle cx="317.5" cy="635" r="15"/><circle cx="182.5" cy="635" r="15"/><circle cx="151" cy="519" r="15"/>
+        </g>
+        <g fill="#edeae2" font-size="24" font-weight="600">
+          <text x="250" y="432" text-anchor="middle">Data</text>
+          <text x="372" y="526">Holdninger</text>
+          <text x="340" y="643">Fakta</text>
+          <text x="160" y="643" text-anchor="end">Visuelt</text>
+          <text x="126" y="526" text-anchor="end">Vinkler</text>
+        </g>
+        <path d="M520 555 H556" stroke="#3b74f2" stroke-width="4" stroke-linecap="round"/>
+        <path d="M556 541 L584 555 L556 569 Z" fill="#3b74f2"/>
+        <text x="705" y="452" text-anchor="middle" font-size="22" fill="#a8c0ff">Opslag ud fra jeres kontekst</text>
+        <rect x="610" y="468" width="190" height="170" rx="14" fill="#1a2340" stroke="#3b74f2" stroke-width="2"/>
+        <g fill="#a8c0ff"><rect x="638" y="498" width="134" height="10" rx="5"/><rect x="638" y="528" width="100" height="10" rx="5"/><rect x="638" y="558" width="134" height="10" rx="5"/><rect x="638" y="588" width="70" height="10" rx="5"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s5b">
+  <div class="split">
+    <div class="l">
+      <div class="stepmark"><span>Problem 2</span><span class="dots"><i></i><i class="on"></i><i></i></span></div>
+      <h2>Tid kræver agenter</h2>
+      <p class="line">Det, der mangler for at bruge mindre tid, er <b>agenter.</b></p>
+    </div>
+    <div class="r">
+      <svg class="vis" viewBox="0 0 840 680" font-family="inherit" role="img" aria-label="To agenter i en kæde, Researcher og Planlægger, med idéer imellem dem. Under dem en uge, hvor opslagene får deres dag.">
+        <text x="0" y="40" font-size="26" fill="#a3a099">Agenter</text>
+        <g stroke="#3b74f2" stroke-width="4" stroke-linecap="round"><path d="M232 210 H322"/><path d="M512 210 H602"/></g>
+        <g fill="#3b74f2"><path d="M322 196 L350 210 L322 224 Z"/><path d="M602 196 L630 210 L602 224 Z"/></g>
+        <g fill="#1c1c19" stroke="#3b74f2" stroke-width="3"><circle cx="140" cy="210" r="80"/><circle cx="420" cy="210" r="80"/><circle cx="700" cy="210" r="80"/></g>
+        <g fill="none" stroke="#a8c0ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(140 210)"><circle cx="-6" cy="-6" r="24"/><path d="M12 12 L34 34"/></g>
+          <g transform="translate(420 210)"><circle cx="0" cy="-10" r="24"/><path d="M-11 22 H11 M-8 33 H8"/></g>
+          <g transform="translate(700 210)"><rect x="-30" y="-26" width="60" height="54" rx="9"/><path d="M-30 -8 H30 M-15 -37 V-18 M15 -37 V-18"/></g>
+        </g>
+        <g fill="#edeae2" font-size="32" font-weight="600" text-anchor="middle"><text x="140" y="340">Researcher</text><text x="420" y="340">Finder idéer</text><text x="700" y="340">Planlægger</text></g>
+        <path d="M700 362 V396" stroke="#3b74f2" stroke-width="4" stroke-linecap="round"/>
+        <path d="M686 394 L700 420 L714 394 Z" fill="#3b74f2"/>
+        <rect x="0" y="430" width="840" height="250" rx="22" fill="#1c1c19" stroke="#2e2e29"/>
+        <text x="36" y="480" font-size="26" fill="#a3a099">Hvornår opslagene skal ud</text>
+        <g fill="#24241f" stroke="#2e2e29" stroke-width="2">
+          <rect x="69" y="510" width="90" height="120" rx="12"/><rect x="171" y="510" width="90" height="120" rx="12"/><rect x="273" y="510" width="90" height="120" rx="12"/><rect x="375" y="510" width="90" height="120" rx="12"/><rect x="477" y="510" width="90" height="120" rx="12"/><rect x="579" y="510" width="90" height="120" rx="12"/><rect x="681" y="510" width="90" height="120" rx="12"/>
+        </g>
+        <g fill="#a3a099" font-size="24" text-anchor="middle"><text x="114" y="545">M</text><text x="216" y="545">T</text><text x="318" y="545">O</text><text x="420" y="545">T</text><text x="522" y="545">F</text><text x="624" y="545">L</text><text x="726" y="545">S</text></g>
+        <g fill="#3b74f2"><circle cx="114" cy="594" r="16"/><circle cx="216" cy="594" r="16"/><circle cx="318" cy="594" r="16"/><circle cx="420" cy="594" r="16"/><circle cx="522" cy="594" r="16"/><circle cx="624" cy="594" r="16"/><circle cx="726" cy="594" r="16"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s5c">
+  <div class="split">
+    <div class="l">
+      <div class="stepmark"><span>Problem 3</span><span class="dots"><i></i><i></i><i class="on"></i></span></div>
+      <h2>Effekt kræver måling</h2>
+      <p class="line">Du ved ikke, hvad dit indhold giver. <b>Det mangler en måde at måle det på.</b></p>
+    </div>
+    <div class="r">
+      <svg class="vis" viewBox="0 0 840 680" font-family="inherit" role="img" aria-label="Uden måling ved du ikke, hvad indholdet giver. Med måling følger egne visninger og agenter visninger, engagement og kommentarer. Illustration.">
+        <rect x="0" y="0" width="840" height="260" rx="22" fill="#1c1c19" stroke="#2e2e29"/>
+        <text x="36" y="56" font-size="26" fill="#a3a099">Uden måling</text>
+        <rect x="170" y="84" width="500" height="150" rx="14" fill="none" stroke="#55544d" stroke-width="3" stroke-dasharray="10 10"/>
+        <text x="420" y="205" text-anchor="middle" font-size="120" font-weight="700" fill="#55544d">?</text>
+        <rect x="0" y="300" width="840" height="380" rx="22" fill="#1c1c19" stroke="#2e2e29"/>
+        <text x="36" y="352" font-size="26" fill="#a8c0ff">Med måling</text>
+        <text x="804" y="352" text-anchor="end" font-size="20" fill="#a3a099">Illustration</text>
+        <g fill="#24241f" stroke="#2e2e29" stroke-width="2"><rect x="36" y="376" width="236" height="250" rx="14"/><rect x="302" y="376" width="236" height="250" rx="14"/><rect x="568" y="376" width="236" height="250" rx="14"/></g>
+        <g fill="#edeae2" font-size="24" font-weight="600"><text x="56" y="420">Visninger</text><text x="322" y="420">Engagement</text><text x="588" y="420">Kommentarer</text></g>
+        <g fill="#3b74f2">
+          <rect x="60" y="546" width="26" height="50" rx="4"/><rect x="100" y="506" width="26" height="90" rx="4"/><rect x="140" y="526" width="26" height="70" rx="4"/><rect x="180" y="476" width="26" height="120" rx="4"/><rect x="220" y="496" width="26" height="100" rx="4" fill="#a8c0ff"/>
+          <rect x="326" y="516" width="26" height="80" rx="4"/><rect x="366" y="536" width="26" height="60" rx="4"/><rect x="406" y="486" width="26" height="110" rx="4"/><rect x="446" y="506" width="26" height="90" rx="4"/><rect x="486" y="526" width="26" height="70" rx="4" fill="#a8c0ff"/>
+          <rect x="592" y="556" width="26" height="40" rx="4"/><rect x="632" y="526" width="26" height="70" rx="4"/><rect x="672" y="546" width="26" height="50" rx="4"/><rect x="712" y="536" width="26" height="60" rx="4"/><rect x="752" y="506" width="26" height="90" rx="4" fill="#a8c0ff"/>
+        </g>
+        <text x="420" y="660" text-anchor="middle" font-size="24" fill="#a3a099">Egne visninger, som agenter følger</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s6">
+  <h2>Løsningen: flowet</h2>
+  <div class="loopwrap">
+    <svg class="loop only-w" viewBox="100 60 1200 650" role="img" aria-label="Det ugentlige flow i seks trin: idéer, forslag, planlæg, eksekvér, publisér, opfølgning, og så igen">
+      <circle cx="700" cy="380" r="230" fill="none" stroke="#43433d" stroke-width="2"/>
+      <g fill="#3b74f2">
+        <circle cx="700" cy="150" r="12"/><circle cx="899.2" cy="265" r="12"/><circle cx="899.2" cy="495" r="12"/>
+        <circle cx="700" cy="610" r="12"/><circle cx="500.8" cy="495" r="12"/><circle cx="500.8" cy="265" r="12"/>
+      </g>
+      <g fill="#3b74f2">
+        <path d="M0 -7 L0 7 L10 0 Z" transform="translate(815 180.8) rotate(30)"/>
+        <path d="M0 -7 L0 7 L10 0 Z" transform="translate(930 380) rotate(90)"/>
+        <path d="M0 -7 L0 7 L10 0 Z" transform="translate(815 579.2) rotate(150)"/>
+        <path d="M0 -7 L0 7 L10 0 Z" transform="translate(585 579.2) rotate(210)"/>
+        <path d="M0 -7 L0 7 L10 0 Z" transform="translate(470 380) rotate(270)"/>
+        <path d="M0 -7 L0 7 L10 0 Z" transform="translate(585 180.8) rotate(330)"/>
+      </g>
+      <g fill="#edeae2" font-family="inherit" font-size="34" font-weight="600">
+        <text x="700" y="102" text-anchor="middle">Idéer</text>
+        <text x="936" y="275" text-anchor="start">Forslag</text>
+        <text x="936" y="505" text-anchor="start">Planlæg</text>
+        <text x="700" y="690" text-anchor="middle">Eksekvér</text>
+        <text x="464" y="505" text-anchor="end">Publisér</text>
+        <text x="464" y="275" text-anchor="end">Opfølgning</text>
+      </g>
+      <g fill="none" stroke="#a8c0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(590 368)">
+          <path d="M-20 -14 L20 -8 L0 20 Z"/>
+          <circle cx="-20" cy="-14" r="8" fill="#141412"/><circle cx="20" cy="-8" r="8" fill="#141412"/><circle cx="0" cy="20" r="8" fill="#141412"/>
+        </g>
+        <g transform="translate(700 368)">
+          <rect x="-24" y="-12" width="48" height="36" rx="10"/>
+          <path d="M0 -12 V-24"/><circle cx="0" cy="-28" r="3" fill="#a8c0ff"/>
+          <circle cx="-9" cy="5" r="3" fill="#a8c0ff" stroke="none"/><circle cx="9" cy="5" r="3" fill="#a8c0ff" stroke="none"/>
+        </g>
+        <g transform="translate(810 368)">
+          <path d="M-26 -20 H26 a6 6 0 0 1 6 6 V10 a6 6 0 0 1 -6 6 H-2 L-16 28 V16 H-26 a6 6 0 0 1 -6 -6 V-14 a6 6 0 0 1 6 -6 Z"/>
+          <path d="M-16 -8 H16 M-16 4 H6"/>
+        </g>
+      </g>
+      <g fill="#a3a099" font-family="inherit" font-size="22" text-anchor="middle">
+        <text x="590" y="432">Kontekst</text><text x="700" y="432">Agenter</text><text x="810" y="432">SoMe</text>
+      </g>
+    </svg>
+    <svg class="loop only-p" viewBox="-65 0 620 620" role="img" aria-label="Det ugentlige flow i seks trin: idéer, forslag, planlæg, eksekvér, publisér, opfølgning, og så igen">
+      <path d="M200 560 H60 V60 H188" fill="none" stroke="#43433d" stroke-width="2"/>
+      <path d="M0 -8 L0 8 L-12 0 Z" fill="#43433d" transform="translate(188 60) rotate(180)"/>
+      <path d="M200 60 V560" fill="none" stroke="#43433d" stroke-width="2"/>
+      <g fill="#3b74f2"><circle cx="200" cy="60" r="11"/><circle cx="200" cy="160" r="11"/><circle cx="200" cy="260" r="11"/><circle cx="200" cy="360" r="11"/><circle cx="200" cy="460" r="11"/><circle cx="200" cy="560" r="11"/></g>
+      <g fill="#3b74f2">
+        <path d="M0 -6 L0 6 L9 0 Z" transform="translate(196 110) rotate(90)"/>
+        <path d="M0 -6 L0 6 L9 0 Z" transform="translate(196 210) rotate(90)"/>
+        <path d="M0 -6 L0 6 L9 0 Z" transform="translate(196 310) rotate(90)"/>
+        <path d="M0 -6 L0 6 L9 0 Z" transform="translate(196 410) rotate(90)"/>
+        <path d="M0 -6 L0 6 L9 0 Z" transform="translate(196 510) rotate(90)"/>
+      </g>
+      <g fill="#edeae2" font-family="inherit" font-size="30" font-weight="600">
+        <text x="244" y="72">Idéer</text><text x="244" y="172">Forslag</text><text x="244" y="272">Planlæg</text>
+        <text x="244" y="372">Eksekvér</text><text x="244" y="472">Publisér</text><text x="244" y="572">Opfølgning</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="s7">
+  <div class="split">
+    <div class="l">
+      <div class="stepmark"><span>Trin 1 af 6</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span></div>
+      <h2>Researcheren finder idéerne</h2>
+      <p class="line">Hver søndag. <b>Idéerne lander i en backlog.</b></p>
+      <p class="cap">Vi kan også selv lægge idéer i backloggen.</p>
+    </div>
+    <div class="r">
+      <div class="card">
+        <div class="field"><span class="k">Kigger i</span><span class="v">Ugens kundesamtaler</span></div>
+        <div class="field"><span class="k">Og i</span><span class="v">Det vi arbejder på, fx nye features</span></div>
+        <div class="field"><span class="k">Og i</span><span class="v">Hvad konkurrenter og profiler i branchen skriver</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s8">
+  <div class="split">
+    <div class="l">
+      <div class="stepmark"><span>Trin 2 af 6</span><span class="dots"><i></i><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+      <h2>Content Lead former forslagene</h2>
+      <p class="line">Hvilken kanal passer? <b>Og hvad er vores vinkel?</b></p>
+      
+    </div>
+    <div class="r">
+      <div class="card">
+        <div class="field"><span class="k">Får</span><span class="v">Idéerne fra backloggen</span></div>
+        <div class="field"><span class="k">Vurderer</span><span class="v">Video, LinkedIn eller en anden kanal</span></div>
+        <div class="field"><span class="k">Foreslår</span><span class="v">Vores vinkel, ud fra vores holdninger</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s9">
+  <div class="split">
+    <div class="l">
+      <div class="stepmark"><span>Trin 3 af 6</span><span class="dots"><i></i><i></i><i class="on"></i><i></i><i></i><i></i></span></div>
+      <h2>Planen: hvad går ud hvilken dag</h2>
+      <p class="line">Et opslag, når der er noget at sige. <b>Og det passer til det, vi gør.</b></p>
+      
+    </div>
+    <div class="r">
+      <div class="card">
+        <div class="field"><span class="k">Får</span><span class="v">Forslagene fra Content Lead</span></div>
+        <div class="field"><span class="k">Tager hensyn til</span><span class="v">Webinarer, lanceringer og nye features</span></div>
+        <div class="field"><span class="k">Resultat</span><span class="v">Indholdskalenderen</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s10">
+  <div class="split">
+    <div class="l">
+      <div class="stepmark"><span>Trin 4 af 6</span><span class="dots"><i></i><i></i><i></i><i class="on"></i><i></i><i></i></span></div>
+      <h2>Hvert opslag bliver til opgaver</h2>
+      <p class="line">Tekst, billeder, video. <b>Hver del har sin ejer.</b></p>
+      
+    </div>
+    <div class="r">
+      <div class="card">
+        <div class="field"><span class="k">Tekstopslag</span><span class="v">Opgaven er at skrive det</span></div>
+        <div class="field"><span class="k">Billeder og slides</span><span class="v">Designeren laver dem efter vores retningslinjer</span></div>
+        <div class="field"><span class="k">Video, hvor vi selv taler</span><span class="v">Vi optager, og agenten klipper med tekster og fjerner pauserne</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s11">
+  <div class="split">
+    <div class="l">
+      <div class="stepmark"><span>Trin 5 af 6</span><span class="dots"><i></i><i></i><i></i><i></i><i class="on"></i><i></i></span></div>
+      <h2>På dagen går opslaget ud</h2>
+      <p class="line">Én opgave per opslag og kanal. <b>Samme opslag kan gå flere steder hen.</b></p>
+      
+    </div>
+    <div class="r">
+      <div class="card">
+        <div class="field"><span class="k">Agenterne har adgang til</span><span class="v">Firmaets LinkedIn, Instagram og YouTube</span></div>
+        <div class="field"><span class="k">Opgaver</span><span class="v">Hvilket opslag, på hvilken kanal, hvilken dag</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s12">
+  <div class="split">
+    <div class="l">
+      <div class="stepmark"><span>Trin 6 af 6</span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i class="on"></i></span></div>
+      <h2>Når det er ude, følger vi op</h2>
+      <p class="line">Find de kommentarer, der er værd at svare på. <b>Se tallene hver uge.</b></p>
+      
+    </div>
+    <div class="r">
+      <div class="card">
+        <div class="field"><span class="k">Kommentarer</span><span class="v">Agenten samler dem, der er værd at svare på</span></div>
+        <div class="field"><span class="k">Hver uge</span><span class="v">Visninger, engagement og kommentarer pr. opslag</span></div>
+        <div class="field"><span class="k">Tallene</span><span class="v">Tag dem med afstand. De viser, om emnet og åbningen rammer</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s13">
+  <div class="split">
+    <div class="l">
+      <div class="stepmark"><span>Bonus</span></div>
+      <h2>Bonus: kommentér andres opslag</h2>
+      <p class="line">Din kommentar står, <b>hvor andres læsere er.</b></p>
+      <p class="cap">Kører ved siden af vores egne opslag</p>
+    </div>
+    <div class="r">
+      <div class="card">
+        <div class="field"><span class="k">Får</span><span class="v">En liste over profiler, du vil følge med i</span></div>
+        <div class="field"><span class="k">Finder</span><span class="v">Interessante opslag</span></div>
+        <div class="field"><span class="k">Skriver</span><span class="v">Udkast til kommentarer</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s13b">
+  <h2>Demo</h2>
+</section>
+
+<section class="slide" id="s14">
+  <h2>Ansvaret: hvad den har, og hvad du beholder</h2>
+  <div class="two">
+    <div class="col">
+      <h3>Den digitale medarbejder</h3>
+      <ul>
+        <li>Det ugentlige flow<span>fra idé til opfølgning</span></li>
+        <li>Idéer, forslag og udkast<span>på de fakta du giver den</span></li>
+        <li>Plan og opgaver<span>kalenderen og én opgave til hvert opslag</span></li>
+        <li>At holde sig til dine fakta<span>ingen opfundne kunder, citater eller tal</span></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Det beholder du</h3>
+      <ul>
+        <li>Hvad I står for<span>og hvilke emner der er jeres</span></li>
+        <li>Priser og løfter<span>dem sætter du selv</span></li>
+        <li>Dine konti og adgang<span>du ejer dem</span></li>
+        <li>Hvad der aldrig må siges<span>grænsen står fast</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s2">
+  <div class="split">
+    <div class="l">
+      <h2>Det får du med flowet</h2>
+      <div class="card">
+        <div class="field"><span class="k">Digitale medarbejdere</span><span class="v">Researcheren, Content Lead og Designeren, hver med sit job</span></div>
+        <div class="field"><span class="k">Kontekst</span><span class="v">Jeres holdninger, vinkler og retningslinjer for visuelt</span></div>
+        <div class="field"><span class="k">Hele flowet</span><span class="v">Seks trin, fra idé til opfølgning, hver uge</span></div>
+      </div>
+    </div>
+    </div>
+</section>
+
+<section class="slide" id="s15">
+  <div class="split">
+    <div class="l">
+      <h2>Sådan kommer du selv i gang</h2>
+      <p class="line">Sæt det op én gang. <b>Så kører det hver uge.</b></p>
+    </div>
+    <div class="r">
+      <div class="card">
+        <div class="field"><span class="k">Næste skridt</span><span class="v">Book en gratis samtale på 45 minutter om dit indhold</span></div>
+        <div class="field"><span class="k">Se serien</span><span class="v">luma.com/x2dmxw3m</span></div>
+        <div class="field"><span class="k">Bagefter</span><span class="v">Du får optagelsen og slides</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="brand" id="brand"><svg width="30" height="30" viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="14" fill="#edeae2"/><path d="M17 60 L17 20 L40 46 L63 20 L63 60" stroke="#141412" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter" fill="none"/></svg><span>maskin</span></div>
+<div class="ctr" id="ctr"></div>
+</div>
+<button class="nav p" id="prev" aria-label="Forrige"></button>
+<button class="nav n" id="next" aria-label="Næste"></button>
+<script>
+(function(){
+var stage=document.getElementById('stage'),root=document.documentElement;
+var all=[].slice.call(document.querySelectorAll('.slide'));
+var slides=all.filter(function(s){return true});
+var i=0,ctr=document.getElementById('ctr');
+function fit(){var p=innerWidth/innerHeight<1,c=!p&&innerWidth<1000;
+var W=p?720:c?1280:1920,H=p?1280:c?720:1080;
+stage.style.width=W+'px';stage.style.height=H+'px';
+root.classList.toggle('portrait',p);root.classList.toggle('compact',c);
+var s=Math.min(innerWidth/W,innerHeight/H);
+stage.style.transform='translate('+((innerWidth-W*s)/2)+'px,'+((innerHeight-H*s)/2)+'px) scale('+s+')';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));
+all.forEach(function(s){s.classList.remove('on')});slides[i].classList.add('on');
+ctr.textContent=(i+1)+' / '+slides.length;
+if(history.replaceState)history.replaceState(null,'','#'+(i+1));}
+function go(d){show(i+d)}
+addEventListener('resize',fit);
+addEventListener('keydown',function(e){var k=e.key;
+if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();go(1)}
+else if(k==='ArrowLeft'||k==='PageUp'){go(-1)}
+else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
+else if(k==='f'||k==='F'){try{document.fullscreenElement?document.exitFullscreen():root.requestFullscreen()}catch(x){}}});
+document.getElementById('prev').onclick=function(){go(-1)};
+document.getElementById('next').onclick=function(){go(1)};
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?1:-1);x0=null},{passive:true});
+fit();var h=parseInt((location.hash||'').slice(1),10);show(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
+
+
